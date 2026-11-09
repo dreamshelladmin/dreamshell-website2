@@ -1,0 +1,4 @@
+.DS_Store
+
+# Original screen recordings. The site uses the smaller .webp versions made from them.
+assets/images/*.gif

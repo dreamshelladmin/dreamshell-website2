@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Dreamshell Studios Site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/Users/christina/DreamshellStudios/.claude/dev-server.py", "4620"],
+      "port": 4620
+    }
+  ]
+}

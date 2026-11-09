@@ -1,0 +1,69 @@
+/*
+ * Custom CSS for the Dreamshell contact form on Jotform (form 263072002942145).
+ * Paste ALL of this into Jotform: Form Builder > Form Designer (paint roller) >
+ * Styles > Inject Custom CSS, replacing what is there now. Then save the form.
+ * The font-face rules load the design system fonts from Google Fonts.
+ * The form's rounded corners are set on the website, not here.
+ */
+
+/* ---------- Load the design system fonts ---------- */
+@font-face {
+  font-family: 'Oxanium';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oxanium/v21/RrQPboN_4yJ0JmiMUW7sIGjd1IA9G82ueUiLD3UZcr7wZYw.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pb0EPOreefkkbIx.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pbYF_OreefkkbIx.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/rajdhani/v17/LDI2apCSOBg7S-QT7pa8FvOreefkkbIx.woff2) format('woff2');
+}
+
+/* ---------- Apply them ---------- */
+.supernova .form-all,
+.form-all,
+.form-all .form-label,
+.form-all .form-sub-label,
+.form-all .form-textbox,
+.form-all .form-textarea,
+.form-all .form-dropdown,
+.form-all input,
+.form-all textarea,
+.form-all select,
+.form-all button {
+  font-family: 'Rajdhani', sans-serif !important;
+}
+
+.form-all .form-header,
+.form-all .form-subHeader {
+  font-family: 'Oxanium', sans-serif !important;
+}
+
+/* Labels in SemiBold, as on the website */
+.form-all .form-label {
+  font-weight: 600;
+}
+
+/* Submit button */
+.form-all #input_5 {
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
