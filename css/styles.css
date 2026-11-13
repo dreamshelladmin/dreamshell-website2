@@ -316,6 +316,96 @@ main {
   padding: 0 var(--gutter) 120px;
 }
 
+/* ---------- Footer ---------- */
+.site-footer {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+  font-size: 1rem;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+/* ---------- Legal pages (privacy policy, terms of use) ---------- */
+.legal {
+  max-width: 75ch;
+  min-height: 50vh;
+  padding-top: clamp(32px, 6vw, 72px);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.legal h1 {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  margin: 0 0 16px;
+}
+
+.legal h2 {
+  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+  letter-spacing: 0.04em;
+  margin: 48px 0 16px;
+}
+
+.legal p,
+.legal ul {
+  margin: 0 0 16px;
+}
+
+.legal ul {
+  padding-left: 1.25em;
+}
+
+.legal li + li {
+  margin-top: 8px;
+}
+
+.legal li::marker {
+  color: var(--neon-mint);
+}
+
+.legal strong {
+  font-weight: 600;
+}
+
+.legal__date {
+  color: var(--hot-pink);
+  margin-bottom: 32px !important;
+}
+
+/* Tables scroll sideways on narrow screens instead of widening the page */
+.legal__table-wrap {
+  overflow-x: auto;
+  margin: 0 0 16px;
+}
+
+.legal table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.legal th,
+.legal td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 16px;
+  border: 1px solid rgb(93 237 200 / 0.35);
+}
+
+.legal th {
+  font-weight: 600;
+  color: var(--neon-mint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
