@@ -18,6 +18,17 @@
   --card-radius: 3px;
   --page-max: 1310px;
   --gutter: clamp(16px, 3vw, 36px);
+
+  /* Entrance timing: how long the logo and headline, and the backdrop, take to fade in */
+  --header-fade: 1.2s;
+  --backdrop-fade: 3.5s;
+
+  /* Y2K grid backdrop, pinned to the window. The glitch layers reuse it so
+     their slices blend into the page instead of showing as dark bars.
+     The 30% navy wash on top shows the image at 70% opacity. */
+  --backdrop-dim: linear-gradient(rgb(10 8 32 / 0.9), rgb(10 8 32 / 0.3));
+  --page-backdrop: var(--backdrop-dim), var(--deep-cabinet) url("../assets/images/y2k-grid-bg.jpg") center / cover no-repeat;
+  --glitch-bg: var(--backdrop-dim) fixed, var(--deep-cabinet) url("../assets/images/y2k-grid-bg.jpg") center / cover no-repeat fixed;
 }
 
 /* ---------- Base ---------- */
@@ -42,6 +53,23 @@ body {
   line-height: 1.5;
   overflow-x: hidden;
   position: relative;
+}
+
+/* A fixed layer rather than background-attachment: fixed, which iOS Safari ignores */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--page-backdrop);
+  pointer-events: none;
+  /* Slow fade-in from the plain navy page; the time is set by --backdrop-fade above */
+  animation: backdrop-fade-in var(--backdrop-fade) ease-in-out both;
+}
+
+@keyframes backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 img {
@@ -92,7 +120,7 @@ a {
   position: absolute;
   top: 0;
   width: 100%;
-  background: var(--deep-cabinet);
+  background: var(--glitch-bg);
   pointer-events: none;
   clip-path: inset(50% 0 50% 0);
 }
@@ -174,7 +202,7 @@ a {
   top: 0;
   width: 100%;
   height: 100%;
-  background: var(--deep-cabinet);
+  background: var(--glitch-bg);
   overflow: hidden;
   pointer-events: none;
   animation-duration: 3.4s;
@@ -285,7 +313,7 @@ a {
 /* Fade on the link, not the image, so the hover shake doesn't replay it */
 .site-logo {
   display: block;
-  animation: logo-fade-in 1.2s ease-out 0.15s both;
+  animation: logo-fade-in var(--header-fade) ease-out 0.15s both;
 }
 
 @keyframes logo-fade-in {
@@ -436,7 +464,7 @@ main {
   letter-spacing: 0.01em;
   margin: 1rem 0 18px;
   /* Same fade-and-focus entrance as the logo, starting just after it */
-  animation: logo-fade-in 1.2s ease-out 0.3s both;
+  animation: logo-fade-in var(--header-fade) ease-out 0.3s both;
 }
 
 /* Large SemiBold text, shared by the hero subheader and the About paragraph */
@@ -594,6 +622,7 @@ project-card {
 }
 
 .project-card {
+  --glitch-bg: var(--deep-cabinet); /* links on a solid card glitch against the card */
   background: var(--deep-cabinet);
   border: 2px solid var(--hot-pink);
   border-radius: var(--card-radius);
@@ -677,7 +706,7 @@ project-card {
   border-radius: 50%;
   flex-shrink: 0;
   background: currentColor;
-  animation: status-pulse 2.4s ease-in-out infinite;
+  animation: status-pulse 3.0s ease-in-out infinite;
 }
 
 .status-pill--live .status-pill__dot {
@@ -833,6 +862,7 @@ project-card {
   .site-logo:focus-visible img,
   .site-logo,
   .hero h1,
+  body::before,
   .hero__mascot,
   .status-pill__dot {
     animation: none;
