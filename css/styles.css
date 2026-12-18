@@ -560,6 +560,11 @@ main {
   height: auto;
 }
 
+/* Circles hidden for now; delete this rule to show them again */
+.section__icon {
+  display: none;
+}
+
 .section h2 {
   font-size: clamp(2rem, 3vw, 2.375rem);
   letter-spacing: 0.08em;
