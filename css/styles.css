@@ -460,7 +460,7 @@ main {
 
 .hero h1 {
   text-transform: uppercase;
-  font-size: clamp(3.25rem, calc(4vw + 1rem), 4.5rem);
+  font-size: clamp(4.25rem, calc(4vw + 1rem), 5.5rem);
   letter-spacing: 0.01em;
   margin: 1rem 0 18px;
   /* Same fade-and-focus entrance as the logo, starting just after it */
