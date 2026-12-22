@@ -13,6 +13,7 @@
  * `image-fit="contain"` shows the whole image, centered beside the description, instead of
  * cropping it to fill the space. `image-still` is a still frame shown instead of an
  * animated `image` to visitors who turn off motion.
+ * `titlebar="Some text"` puts a Windows XP-style title bar with that text on top of the card.
  */
 
 // Icons are from Lucide (lucide.dev, ISC license).
@@ -50,6 +51,20 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+// The window buttons are only decoration, so they are plain spans hidden from screen readers.
+function titlebarHtml(text) {
+  return `
+    <div class="xp-titlebar">
+      <img class="xp-titlebar__icon" src="assets/images/xp-globe.png" alt="" width="48" height="48">
+      <p class="xp-titlebar__text">${escapeHtml(text)}</p>
+      <div class="xp-titlebar__controls" aria-hidden="true">
+        <span class="xp-button"><span class="xp-button__minimize"></span></span>
+        <span class="xp-button"><img src="assets/images/xp-maximize.svg" alt="" width="13" height="13"></span>
+        <span class="xp-button xp-button--close"><img src="assets/images/xp-close.svg" alt="" width="13" height="13"></span>
+      </div>
+    </div>`;
+}
+
 class ProjectCard extends HTMLElement {
   connectedCallback() {
     if (this.dataset.rendered) return;
@@ -57,6 +72,7 @@ class ProjectCard extends HTMLElement {
 
     const name = this.getAttribute('name') ?? '';
     const url = this.getAttribute('url');
+    const titlebar = this.getAttribute('titlebar');
     const status = this.getAttribute('status');
     const image = this.getAttribute('image');
     const imageStill = this.getAttribute('image-still');
@@ -95,7 +111,8 @@ class ProjectCard extends HTMLElement {
       : escapeHtml(name);
 
     this.innerHTML = `
-      <article class="project-card">
+      <article class="project-card${titlebar ? ' project-card--window' : ''}">
+        ${titlebar ? titlebarHtml(titlebar) : ''}
         <div class="project-card__media project-card__media--${fit}">${media}</div>
         <div class="project-card__content">
           <h3 class="project-card__name">${nameHtml}</h3>

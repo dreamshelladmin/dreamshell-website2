@@ -626,11 +626,109 @@ project-card {
   background: var(--deep-cabinet);
   border: 2px solid var(--hot-pink);
   border-radius: var(--card-radius);
-  padding: clamp(24px, 3vw, 40px);
+  --card-pad: clamp(24px, 3vw, 40px);
+  --card-gap: clamp(28px, 4.5vw, 58px);
+  padding: var(--card-pad);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(28px, 4.5vw, 58px);
+  gap: var(--card-gap);
   align-items: stretch;
+}
+
+/* ---------- Windows XP title bar (cards with a `titlebar` attribute) ---------- */
+
+/* Rounded on top and square below, like an XP window */
+.project-card--window {
+  --window-radius: 11px;
+  padding-top: 0;
+  border-radius: var(--window-radius) var(--window-radius) 0 0;
+}
+
+/* Spans the card edge to edge, covering its 2px border */
+.xp-titlebar {
+  /* XP's 29px bar scaled up about 1.4x; phones use a smaller set further down */
+  --bar-height: 40px;
+  --bar-text: 18px;
+  --bar-icon: 24px;
+  --bar-button: 29px;
+  --bar-glyph: 17px;
+  grid-column: 1 / -1;
+  margin: -2px calc(-1 * var(--card-pad) - 2px) calc(var(--card-pad) - var(--card-gap));
+  min-width: 0; /* let a long title shorten with "…" instead of widening the card */
+  height: var(--bar-height);
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #a80a56;
+  border-top-color: var(--hot-pink);
+  border-radius: var(--window-radius) var(--window-radius) 0 0;
+  /* The XP blue gradient, shifted to hot pink with the same light and dark bands */
+  background: linear-gradient(180deg,
+    #ff9acb 6.7%, #ff56a8 10.4%, #fb3a98 13.9%, #e81d80 25.8%, #f22588 56.3%,
+    var(--hot-pink) 74.1%, var(--hot-pink) 84.7%, #f5238a 90.8%, #bd0f63 96.4%);
+  box-shadow: inset 8px 0 5px -5px rgb(46 34 40 / 0.54), inset -8px 0 5px -5px rgb(102 0 51 / 0.66);
+}
+
+.xp-titlebar__icon {
+  width: var(--bar-icon);
+  height: var(--bar-icon);
+  flex-shrink: 0;
+}
+
+.xp-titlebar__text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 var(--bar-text)/1.3 'Trebuchet MS', var(--font-body);
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 0.5);
+}
+
+.xp-titlebar__controls {
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+}
+
+.xp-button {
+  --button-shade: #b30c5c;
+  width: var(--bar-button);
+  height: var(--bar-button);
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  /* Glossy corner: a bright dot with a highlight running down and across from it */
+  background:
+    linear-gradient(#fff, #fff) 1px 1px / 2px 2px no-repeat,
+    linear-gradient(180deg, #fff, transparent) 2px 2px / 1px calc(100% - 5px) no-repeat,
+    linear-gradient(90deg, #fff, transparent) 2px 2px / calc(100% - 5px) 1px no-repeat,
+    var(--button-fill, linear-gradient(180deg, #f5338f 33%, #ff4a9f 66%));
+  box-shadow: inset -2px -3px 5px 0 var(--button-shade), inset 10px 2px 8px 0 rgb(255 255 255 / 0.33);
+}
+
+/* Close keeps XP's red so it still stands apart from the other two */
+.xp-button--close {
+  --button-shade: #aa2300;
+  --button-fill: linear-gradient(180deg, #e46446, #e65d32);
+  box-shadow: inset -2px -3px 5px 0 var(--button-shade), inset 10px 2px 8px -2px rgb(255 255 255 / 0.1);
+}
+
+.xp-button img {
+  width: var(--bar-glyph);
+  height: var(--bar-glyph);
+}
+
+.xp-button__minimize {
+  place-self: end start;
+  width: 9px;
+  height: 4px;
+  margin: 0 0 calc((var(--bar-button) - var(--bar-glyph)) / 2) calc((var(--bar-button) - var(--bar-glyph)) / 2);
+  border-radius: 1px;
+  background: #fff;
 }
 
 .project-card__image {
@@ -836,6 +934,17 @@ project-card {
   .hero {
     --shadow-x: 12px;
     --shadow-y: 14px;
+  }
+
+  /* Smaller bar, so more of a long title shows before the "…" */
+  .xp-titlebar {
+    --bar-height: 34px;
+    --bar-text: 14px;
+    --bar-icon: 20px;
+    --bar-button: 25px;
+    --bar-glyph: 15px;
+    gap: 5px;
+    padding: 0 5px;
   }
 
   .project-card__description {
